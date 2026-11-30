@@ -1,0 +1,391 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		37D51590E036A126FF1DAF8B /* SlotConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E131C163DCF6A5CCF4E6E43 /* SlotConfig.swift */; };
+		72F07181585B8FC4790D3975 /* HIDPP.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A1A43AF2828ADB65A49011 /* HIDPP.swift */; };
+		8A21AF3657E0F90932B70DBA /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4954D1C965B3C031382030F /* main.swift */; };
+		B4D29EE9EBAB98CC15B395BE /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 392835577F57AABCEC18D5ED /* main.swift */; };
+		CD9FEA77DBFB14D6A8B5A2A5 /* SlotConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E131C163DCF6A5CCF4E6E43 /* SlotConfig.swift */; };
+		DAFE598D3ED7879760780DBE /* HIDPP.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A1A43AF2828ADB65A49011 /* HIDPP.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1E131C163DCF6A5CCF4E6E43 /* SlotConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotConfig.swift; sourceTree = "<group>"; };
+		37B627B76F1C986FBE0744A8 /* LogiHandoff.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LogiHandoff.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		392835577F57AABCEC18D5ED /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		9CC82CD7A62F2131F3737C97 /* LogiHandoffTests */ = {isa = PBXFileReference; includeInIndex = 0; path = LogiHandoffTests; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3A1A43AF2828ADB65A49011 /* HIDPP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HIDPP.swift; sourceTree = "<group>"; };
+		D4954D1C965B3C031382030F /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		47CF567E826477FDB57CC715 = {
+			isa = PBXGroup;
+			children = (
+				732FE4AA041E5D5D1D231495 /* LogiHandoff */,
+				9FC146A308AAE3B005114445 /* Tests */,
+				AF156AD3DBC2F26FCDE20C1E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		732FE4AA041E5D5D1D231495 /* LogiHandoff */ = {
+			isa = PBXGroup;
+			children = (
+				A3A1A43AF2828ADB65A49011 /* HIDPP.swift */,
+				392835577F57AABCEC18D5ED /* main.swift */,
+				1E131C163DCF6A5CCF4E6E43 /* SlotConfig.swift */,
+			);
+			name = LogiHandoff;
+			path = Sources/LogiHandoff;
+			sourceTree = "<group>";
+		};
+		9FC146A308AAE3B005114445 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				D4954D1C965B3C031382030F /* main.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		AF156AD3DBC2F26FCDE20C1E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				37B627B76F1C986FBE0744A8 /* LogiHandoff.app */,
+				9CC82CD7A62F2131F3737C97 /* LogiHandoffTests */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		061D92846CE5C702116C06C8 /* LogiHandoff */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5D59D29B6D3819A4534E4E7 /* Build configuration list for PBXNativeTarget "LogiHandoff" */;
+			buildPhases = (
+				0E2B5BC0E6086DF26F031F13 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LogiHandoff;
+			packageProductDependencies = (
+			);
+			productName = LogiHandoff;
+			productReference = 37B627B76F1C986FBE0744A8 /* LogiHandoff.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B1A457D82B69B1B1BCA93A36 /* LogiHandoffTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BF2CD5B415107812A359419A /* Build configuration list for PBXNativeTarget "LogiHandoffTests" */;
+			buildPhases = (
+				E02ADB753130EB122A280A81 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LogiHandoffTests;
+			packageProductDependencies = (
+			);
+			productName = LogiHandoffTests;
+			productReference = 9CC82CD7A62F2131F3737C97 /* LogiHandoffTests */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0A7624E6D7FB09CF117511A7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					061D92846CE5C702116C06C8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					B1A457D82B69B1B1BCA93A36 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = BC423368B12E9AF22E2FFF0E /* Build configuration list for PBXProject "LogiHandoff" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 47CF567E826477FDB57CC715;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AF156AD3DBC2F26FCDE20C1E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				061D92846CE5C702116C06C8 /* LogiHandoff */,
+				B1A457D82B69B1B1BCA93A36 /* LogiHandoffTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0E2B5BC0E6086DF26F031F13 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DAFE598D3ED7879760780DBE /* HIDPP.swift in Sources */,
+				37D51590E036A126FF1DAF8B /* SlotConfig.swift in Sources */,
+				B4D29EE9EBAB98CC15B395BE /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E02ADB753130EB122A280A81 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72F07181585B8FC4790D3975 /* HIDPP.swift in Sources */,
+				CD9FEA77DBFB14D6A8B5A2A5 /* SlotConfig.swift in Sources */,
+				8A21AF3657E0F90932B70DBA /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6AC1EF96EB0D1BAF5C14D700 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.neewy.LogiHandoffTests;
+				PRODUCT_NAME = LogiHandoffTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9C8121D21BC85BC911E57BCC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B745C306E6DFEA63136444F6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.neewy.LogiHandoffTests;
+				PRODUCT_NAME = LogiHandoffTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		C42E9E50023862E9BD845B51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/LogiHandoff/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.neewy.logi-handoff";
+				PRODUCT_NAME = LogiHandoff;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F40D7BE5E158A33C92A993FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/LogiHandoff/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.neewy.logi-handoff";
+				PRODUCT_NAME = LogiHandoff;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		FDDE0184EBE8AA505360CC04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		BC423368B12E9AF22E2FFF0E /* Build configuration list for PBXProject "LogiHandoff" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9C8121D21BC85BC911E57BCC /* Debug */,
+				FDDE0184EBE8AA505360CC04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BF2CD5B415107812A359419A /* Build configuration list for PBXNativeTarget "LogiHandoffTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B745C306E6DFEA63136444F6 /* Debug */,
+				6AC1EF96EB0D1BAF5C14D700 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E5D59D29B6D3819A4534E4E7 /* Build configuration list for PBXNativeTarget "LogiHandoff" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F40D7BE5E158A33C92A993FC /* Debug */,
+				C42E9E50023862E9BD845B51 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0A7624E6D7FB09CF117511A7 /* Project object */;
+}
