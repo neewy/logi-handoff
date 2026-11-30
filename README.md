@@ -46,7 +46,7 @@ The Xcode project is generated from `project.yml` with [XcodeGen](https://github
 
 Logi Handoff needs **Input Monitoring** to talk to your keyboard and mouse. On first launch the menu shows **Open Privacy Settings…**: turn on Logi Handoff in System Settings › Privacy & Security › Input Monitoring, then choose **Relaunch After Allowing**.
 
-The app is signed locally ("Sign to Run Locally"), so macOS treats every rebuild as a new app. After rebuilding, remove Logi Handoff from the Input Monitoring list, add it again, and relaunch. To avoid this, pick your own Apple ID team under *Signing & Capabilities* in Xcode.
+macOS ties this permission to the app's signature. `./build.sh` signs with your **Apple Development** certificate when you have one (any free Apple ID added in Xcode gives you one), so the permission survives rebuilds. In Xcode, pick your team under *Signing & Capabilities* for the same effect. With an ad-hoc signature ("Sign to Run Locally"), macOS treats every rebuild as a new app: remove Logi Handoff from the Input Monitoring list, add it again and relaunch.
 
 ## Use it on every computer
 

@@ -231,6 +231,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem.autosaveName = "LogiHandoff"  // keeps a ⌘-dragged position across launches
         IOHIDRequestAccess(kIOHIDRequestTypeListenEvent)
+        debugLog("Input Monitoring access: \(IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted ? "granted" : "not granted")")
         monitor.onChange = { [weak self] in DispatchQueue.main.async { self?.rebuildMenu() } }
         monitor.start()
         registerHotKeys()

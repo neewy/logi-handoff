@@ -21,8 +21,13 @@ for arch in arm64 x86_64; do
 done
 lipo -create build/LogiHandoff-arm64 build/LogiHandoff-x86_64 -output $APP/Contents/MacOS/LogiHandoff
 cp $SRC/Info.plist $APP/Contents/Info.plist
-codesign --force --sign - $APP/Contents/MacOS/LogiHandoff
-codesign --force --sign - $APP
+# A real identity keeps the app's identity stable across rebuilds, so macOS keeps the
+# Input Monitoring permission. Override with SIGN_IDENTITY=...; "-" signs ad-hoc.
+SIGN_IDENTITY=${SIGN_IDENTITY:-$(security find-identity -v -p codesigning | awk -F'"' '/Apple Development|Developer ID Application/ {print $2; exit}')}
+SIGN_IDENTITY=${SIGN_IDENTITY:--}
+echo "Signing with: $SIGN_IDENTITY"
+codesign --force --sign "$SIGN_IDENTITY" $APP/Contents/MacOS/LogiHandoff
+codesign --force --sign "$SIGN_IDENTITY" $APP
 
 mkdir -p ~/Applications
 pkill -x LogiHandoff || true
