@@ -12,11 +12,13 @@ struct DeviceState {
     var hostCount: Int
     var currentHost: Int
     var hostNames: [Int: String]
+    var kind: DeviceKind
 }
 
 final class LogiDevice {
     let device: IOHIDDevice
     let name: String
+    let kind: DeviceKind
     private let reportBuffer = UnsafeMutablePointer<UInt8>.allocate(capacity: 64)
     private let lock = NSLock()
     private var waiting: (feature: UInt8, function: UInt8, semaphore: DispatchSemaphore)?
@@ -27,6 +29,11 @@ final class LogiDevice {
     init(device: IOHIDDevice) {
         self.device = device
         name = IOHIDDeviceGetProperty(device, kIOHIDProductKey as CFString) as? String ?? "Logitech device"
+        let pairs = IOHIDDeviceGetProperty(device, kIOHIDDeviceUsagePairsKey as CFString) as? [[String: Int]] ?? []
+        kind = DeviceKind(usages: pairs.compactMap { pair in
+            guard let page = pair[kIOHIDDeviceUsagePageKey], let usage = pair[kIOHIDDeviceUsageKey] else { return nil }
+            return HIDUsage(page: page, usage: usage)
+        })
         let context = Unmanaged.passUnretained(self).toOpaque()
         IOHIDDeviceRegisterInputReportCallback(device, reportBuffer, 64, { context, _, _, _, _, report, length in
             guard let context else { return }
@@ -85,7 +92,7 @@ final class LogiDevice {
                 names[host] = readHostName(feature: hosts, host: UInt8(host))
             }
         }
-        let result = DeviceState(name: name, hostCount: Int(info[0]), currentHost: Int(info[1]), hostNames: names)
+        let result = DeviceState(name: name, hostCount: Int(info[0]), currentHost: Int(info[1]), hostNames: names, kind: kind)
         state = result
         return result
     }
@@ -236,8 +243,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         // The dot has the color of the computer the keyboard and mouse are on (or heading to).
         let button = statusItem.button
-        button?.image = NSImage(systemSymbolName: here == nil ? "keyboard.badge.ellipsis" : "keyboard",
-                                accessibilityDescription: "Logi Handoff")
+        button?.image = StatusIcon.image(keyboardHere: states.contains { $0.kind == .keyboard },
+                                         mouseHere: states.contains { $0.kind == .mouse })
         button?.imagePosition = .imageLeading
         let title = NSMutableAttributedString()
         if let dotHost = switching?.host ?? here ?? awayHost {
@@ -376,6 +383,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+/// Keyboard and mouse symbols, each lit when that device is connected to this Mac and dimmed otherwise.
+enum StatusIcon {
+    static func image(keyboardHere: Bool, mouseHere: Bool) -> NSImage {
+        let config = NSImage.SymbolConfiguration(pointSize: 13, weight: .regular)
+        let symbols = [("keyboard", keyboardHere), ("computermouse", mouseHere)].compactMap { name, here in
+            NSImage(systemSymbolName: name, accessibilityDescription: nil)?
+                .withSymbolConfiguration(config).map { ($0, here) }
+        }
+        let gap: CGFloat = 2
+        let width = symbols.reduce(0) { $0 + $1.0.size.width } + gap * CGFloat(symbols.count - 1)
+        let height = symbols.map(\.0.size.height).max() ?? 16
+        let image = NSImage(size: NSSize(width: width, height: height), flipped: false) { _ in
+            var x: CGFloat = 0
+            for (symbol, here) in symbols {
+                let rect = NSRect(x: x, y: (height - symbol.size.height) / 2, width: symbol.size.width, height: symbol.size.height)
+                symbol.draw(in: rect, from: .zero, operation: .sourceOver, fraction: here ? 1 : 0.3)
+                x += symbol.size.width + gap
+            }
+            return true
+        }
+        image.isTemplate = true  // follows the light/dark menu bar
+        image.accessibilityDescription = "Logi Handoff: keyboard \(keyboardHere ? "on" : "off") this Mac, mouse \(mouseHere ? "on" : "off") this Mac"
+        return image
+    }
+}
+
 /// One color per Easy-Switch slot, used for the menu bar dot and the menu items.
 enum SlotColor {
     static let palette: [NSColor] = [.systemBlue, .systemGreen, .systemOrange]
@@ -417,7 +450,7 @@ if CommandLine.arguments.contains("--status") {
     DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
         monitor.refresh {
             for state in monitor.states {
-                print("\(state.name): slot \(state.currentHost + 1) of \(state.hostCount)")
+                print("\(state.name) (\(state.kind)): slot \(state.currentHost + 1) of \(state.hostCount)")
                 for host in 0..<state.hostCount {
                     print("   \(host + 1): \(state.hostNames[host] ?? "(no name stored)")\(host == state.currentHost ? "  <- active" : "")")
                 }

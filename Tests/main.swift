@@ -36,5 +36,10 @@ let loaded = SlotConfig.load(from: suite)
 check(loaded == SlotConfig(names: [0: "Office"], hidden: [1, 2]), "settings round-trip and a cleared name is removed")
 suite.removePersistentDomain(forName: "logi-handoff-tests")
 
+let mouseUsages = [HIDUsage(page: 1, usage: 6), HIDUsage(page: 1, usage: 2), HIDUsage(page: 0xFF43, usage: 0x202)]
+check(DeviceKind(usages: mouseUsages) == .mouse, "a mouse with a keyboard collection is a mouse")
+check(DeviceKind(usages: [HIDUsage(page: 1, usage: 6), HIDUsage(page: 0xC, usage: 1)]) == .keyboard, "keyboard is detected")
+check(DeviceKind(usages: [HIDUsage(page: 0xFF43, usage: 0x202)]) == .other, "vendor-only device is other")
+
 if failures > 0 { fatalError("\(failures) test(s) failed") }
 print("all tests passed")

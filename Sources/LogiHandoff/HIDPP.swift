@@ -34,3 +34,25 @@ func debugLog(_ message: @autoclosure () -> String) {
     guard ProcessInfo.processInfo.environment["LOGI_DEBUG"] != nil else { return }
     FileHandle.standardError.write(Data("[logi] \(message())\n".utf8))
 }
+
+struct HIDUsage: Equatable {
+    let page: Int
+    let usage: Int
+}
+
+/// What a device is, from its HID collections. A mouse often also exposes a keyboard
+/// collection (for button shortcuts), so a pointer collection decides first.
+enum DeviceKind: Equatable {
+    case keyboard, mouse, other
+
+    init(usages: [HIDUsage]) {
+        let genericDesktop = 0x01
+        if usages.contains(HIDUsage(page: genericDesktop, usage: 0x02)) {
+            self = .mouse
+        } else if usages.contains(HIDUsage(page: genericDesktop, usage: 0x06)) {
+            self = .keyboard
+        } else {
+            self = .other
+        }
+    }
+}
