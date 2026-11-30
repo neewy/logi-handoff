@@ -234,15 +234,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if here != nil { awayHost = nil }
         if let switching, switching.until < Date() || states.isEmpty { self.switching = nil }
 
+        // The dot has the color of the computer the keyboard and mouse are on (or heading to).
         let button = statusItem.button
         button?.image = NSImage(systemSymbolName: here == nil ? "keyboard.badge.ellipsis" : "keyboard",
                                 accessibilityDescription: "Logi Handoff")
         button?.imagePosition = .imageLeading
-        if let switching {
-            button?.title = " → \(label(switching.host, states))"
-        } else {
-            button?.title = ""
+        let title = NSMutableAttributedString()
+        if let dotHost = switching?.host ?? here ?? awayHost {
+            title.append(NSAttributedString(string: " ●", attributes: [
+                .foregroundColor: SlotColor.color(for: dotHost),
+                .font: NSFont.systemFont(ofSize: 11),
+                .baselineOffset: 1,
+            ]))
         }
+        if let switching {
+            title.append(NSAttributedString(string: " → \(label(switching.host, states))"))
+        }
+        button?.attributedTitle = title
+        button?.toolTip = here.map { "Keyboard & mouse are on this Mac (\(label($0, states)))" }
+            ?? awayHost.map { "Keyboard & mouse are on \(label($0, states))" }
 
         let menu = NSMenu()
         if let here {
@@ -266,6 +276,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             item.tag = host
             item.target = self
             item.state = host == here ? .on : .off
+            item.image = SlotColor.dot(for: host)
             item.isEnabled = here != nil && host != here
             menu.addItem(item)
         }
@@ -361,6 +372,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let id = EventHotKeyID(signature: OSType(0x4C4F4749), id: UInt32(host)) // 'LOGI'
             RegisterEventHotKey(UInt32(key), UInt32(controlKey | optionKey | cmdKey), id, GetApplicationEventTarget(), 0, &ref)
             hotKeys.append(ref)
+        }
+    }
+}
+
+/// One color per Easy-Switch slot, used for the menu bar dot and the menu items.
+enum SlotColor {
+    static let palette: [NSColor] = [.systemBlue, .systemGreen, .systemOrange]
+
+    static func color(for host: Int) -> NSColor { palette[host % palette.count] }
+
+    static func dot(for host: Int) -> NSImage {
+        let size = NSSize(width: 10, height: 10)
+        return NSImage(size: size, flipped: false) { rect in
+            color(for: host).setFill()
+            NSBezierPath(ovalIn: rect.insetBy(dx: 1, dy: 1)).fill()
+            return true
         }
     }
 }

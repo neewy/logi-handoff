@@ -6,7 +6,7 @@ Logitech Easy-Switch devices remember up to three computers ("slots"), but you h
 
 ## Features
 
-- Menu bar icon showing where your keyboard and mouse are.
+- Menu bar icon with a colored dot for the computer your keyboard and mouse are on (slot 1 blue, 2 green, 3 orange). The same dots mark the slots in the menu.
 - **Send to…** moves every connected Logitech device to that slot.
 - Global shortcuts: **⌃⌥⌘1**, **⌃⌥⌘2**, **⌃⌥⌘3**.
 - **Slots…**: choose which slots appear in the menu and give them names (e.g. *Work*, *Personal*). Without a name, the app uses the computer name the device stores, if it has one.
