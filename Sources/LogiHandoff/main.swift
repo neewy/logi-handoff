@@ -124,6 +124,8 @@ final class DeviceMonitor {
     var onChange: (() -> Void)?
     private let lock = NSLock()
     private var devices: [LogiDevice] = []
+    /// macOS refused to open a device: Input Monitoring is off for this app.
+    private(set) var needsPermission = false
     private let work = DispatchQueue(label: "logi-handoff.work")
     /// A switch that a device which was asleep at the time should still follow.
     private var pendingSwitch: (host: Int, until: Date, alreadySent: Set<String>)?
@@ -159,6 +161,10 @@ final class DeviceMonitor {
     private func added(_ device: IOHIDDevice) {
         let opened = IOHIDDeviceOpen(device, IOOptionBits(kIOHIDOptionsTypeNone))
         debugLog("matched \((IOHIDDeviceGetProperty(device, kIOHIDProductKey as CFString) as? String) ?? "?"), open result \(String(opened, radix: 16))")
+        if opened == kIOReturnNotPermitted {
+            needsPermission = true
+            onChange?()
+        }
         guard opened == kIOReturnSuccess else { return }
         let logi = LogiDevice(device: device)
         IOHIDDeviceScheduleWithRunLoop(device, CFRunLoopGetCurrent(), CFRunLoopMode.defaultMode.rawValue)
@@ -262,7 +268,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             ?? awayHost.map { "Keyboard & mouse are on \(label($0, states))" }
 
         let menu = NSMenu()
-        if let here {
+        if monitor.needsPermission && states.isEmpty {
+            menu.addItem(disabled: "Logi Handoff needs Input Monitoring permission")
+            menu.addItem(action: "Open Privacy Settings…", #selector(openPrivacySettings), target: self)
+            menu.addItem(action: "Relaunch After Allowing", #selector(relaunch), target: self)
+        } else if let here {
             menu.addItem(disabled: "Keyboard & mouse are on this Mac (\(label(here, states)))")
             for state in states where state.currentHost != here {
                 menu.addItem(disabled: "\(state.name) is on \(label(state.currentHost, states))")
@@ -287,7 +297,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             item.isEnabled = here != nil && host != here
             menu.addItem(item)
         }
-        if here == nil {
+        if here == nil && !monitor.needsPermission {
             menu.addItem(disabled: "Press the Easy-Switch button to bring them back")
         }
 
@@ -312,6 +322,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func refresh() { monitor.refresh() }
+
+    @objc private func openPrivacySettings() {
+        let url = "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent"
+        NSWorkspace.shared.open(URL(string: url)!)
+    }
+
+    /// macOS only applies a new Input Monitoring permission to a freshly started app.
+    @objc private func relaunch() {
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/bin/sh")
+        task.arguments = ["-c", "sleep 1; /usr/bin/open \"$0\"", Bundle.main.bundlePath]
+        try? task.run()
+        NSApp.terminate(nil)
+    }
 
     /// One row per slot: a checkbox to show it in the menu and a name field.
     @objc private func editSlots() {
